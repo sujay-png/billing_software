@@ -215,7 +215,13 @@ export function DocumentPreview({
                 <tr key={`${line.name}-${index}`} className="border-b border-neutral-100">
                   <td className="py-3.5 pr-3">
                     <p className="font-medium text-neutral-900">{line.name}</p>
-                    {line.note ? <p className="text-xs text-neutral-500 mt-0.5">{line.note}</p> : null}
+                    {line.note ? (
+                      <div className="text-xs text-neutral-500 mt-0.5 space-y-0.5">
+                        {line.note.split(",").map((part, i) => (
+                          <p key={i}>{part.trim()}</p>
+                        ))}
+                      </div>
+                    ) : null}
                   </td>
                  
                   <td className="py-3.5 text-right tabular-nums text-neutral-800">
